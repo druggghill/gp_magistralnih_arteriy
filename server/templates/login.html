@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edf5f6">
+  <title>Вход — ГП магистральных артерий</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 24px; background: #edf5f6; color: #263b42;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+    }
+    .login-layout {
+      width: min(100%, 900px); min-height: 510px; display: grid;
+      grid-template-columns: 1.05fr .95fr; overflow: hidden;
+      border: 1px solid #dce8e8; border-radius: 11px; background: #fff;
+    }
+    .login-aside {
+      padding: 45px; display: flex; flex-direction: column; justify-content: space-between;
+      background: linear-gradient(145deg, #e8f4f4, #d9ebec);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; color: #263b42; font-size: 14px; font-weight: 700; }
+    .mark { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 8px; background: #fff; color: #367f87; font-size: 13px; }
+    .aside-copy { margin: auto 0; max-width: 330px; }
+    .aside-copy span { color: #4d9299; font-size: 10px; font-weight: 700; letter-spacing: 1px; }
+    .aside-copy h2 { margin: 12px 0; color: #263b42; font-size: 29px; line-height: 1.2; letter-spacing: -.7px; }
+    .aside-copy p { color: #71868a; font-size: 12px; line-height: 1.7; }
+    .aside-foot { color: #81989b; font-size: 9px; }
+    .login-main { padding: 48px 45px; display: flex; flex-direction: column; justify-content: center; }
+    h1 { margin: 0 0 7px; color: #293d43; font-size: 22px; font-weight: 680; }
+    .sub { margin: 0 0 26px; color: #87989b; font-size: 11px; line-height: 1.6; }
+    label { display: block; margin: 15px 0 7px; color: #5e7478; font-size: 10px; font-weight: 650; }
+    input { width: 100%; height: 43px; padding: 0 11px; border: 1px solid #d9e4e5; border-radius: 5px; outline: none; font: inherit; font-size: 12px; }
+    input:focus { border-color: #70a9ad; box-shadow: 0 0 0 2px #eaf4f4; }
+    button { width: 100%; height: 42px; margin-top: 22px; border: 1px solid #4b9299; border-radius: 5px; background: #4b9299; color: #fff; font: inherit; font-size: 11px; font-weight: 650; cursor: pointer; }
+    button:hover { background: #347b83; }
+    .error { margin: 14px 0 0; padding: 10px 11px; border-radius: 5px; color: #b94b4b; background: #fff1f0; font-size: 10px; line-height: 1.5; }
+    @media (max-width: 680px) {
+      .login-layout { grid-template-columns: 1fr; min-height: 0; }
+      .login-aside { min-height: 185px; padding: 23px; }
+      .aside-copy { margin: 25px 0 0; }
+      .aside-copy h2 { font-size: 22px; }
+      .aside-copy p, .aside-foot { display: none; }
+      .login-main { padding: 28px 23px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="login-layout">
+    <section class="login-aside">
+      <div class="brand"><span class="mark">ГП</span><span>ГП магистральных артерий</span></div>
+      <div class="aside-copy">
+        <span>МЕДИЦИНСКАЯ ВИЗУАЛИЗАЦИЯ</span>
+        <h2>Рабочее пространство для диагностических изображений</h2>
+        <p>Загрузка, проверка и подготовка файлов к дальнейшей обработке.</p>
+      </div>
+      <div class="aside-foot">ГП магистральных артерий</div>
+    </section>
+    <section class="login-main">
+      <h1>Вход в систему</h1>
+      <p class="sub">Введите учётные данные для доступа к рабочему месту.</p>
+      <form method="post" action="{{ url_for('login') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label for="username">ЛОГИН</label>
+        <input id="username" name="username" autocomplete="username" required>
+        <label for="password">ПАРОЛЬ</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button type="submit">Войти</button>
+      </form>
+      {% if error %}
+        <div class="error" role="alert">{{ error }}</div>
+      {% elif setup_error %}
+        <div class="error" role="alert">Пароль системы не настроен. Обратитесь к администратору.</div>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

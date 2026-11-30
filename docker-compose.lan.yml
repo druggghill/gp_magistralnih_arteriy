@@ -1,0 +1,6 @@
+services:
+  vascular-ai:
+    ports:
+      - "8001:8000"
+    environment:
+      SESSION_COOKIE_SECURE: "false"
